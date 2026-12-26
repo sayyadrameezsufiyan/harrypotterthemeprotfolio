@@ -1,0 +1,22 @@
+.room-invitation main{perspective:1200px;padding-top:36px;padding-bottom:36px}
+.invitation{position:relative;isolation:isolate;width:min(100%,540px);max-width:540px;padding:100px 64px 58px;background:#e6c997 url('assets/invitation-parchment.png') center/100% 100%;outline:0;border-radius:5px;box-shadow:0 28px 70px #000a,0 0 55px #c8942826;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .25s ease,box-shadow .4s;overflow:visible}
+.invitation:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(circle at var(--light-x,50%) var(--light-y,35%),#fff3bb44,transparent 45%);pointer-events:none}
+.invitation:after{content:'✧';position:absolute;right:32px;top:27%;font-size:25px;color:#ab782b;text-shadow:0 0 14px #ffe7a6;animation:letter-twinkle 3s ease-in-out infinite;pointer-events:none}
+.invitation .eyebrow{letter-spacing:3px;font-size:10px;margin:3px 0 12px}
+.invitation .dear{margin-top:8px}.invitation h1{font-size:clamp(43px,4.6vw,62px);text-shadow:0 2px 1px #fff3ce80}
+.invitation p{margin:15px 0;line-height:1.4}.invitation .seal{position:relative;width:70px;height:70px;min-height:70px;padding:0;border:5px double #d39359;background:radial-gradient(circle at 35% 25%,#b8543e,#792b29 65%,#451b1e);box-shadow:2px 5px 8px #4e261b66,inset 0 0 0 3px #69251f;color:#f1d296;text-shadow:0 1px 3px #000;transition:transform .3s,box-shadow .3s;margin:23px auto 20px;font:30px Georgia,serif}
+.invitation .seal:before{content:'';position:absolute;inset:-13px;border:1px dashed #996c34a6;border-radius:50%;pointer-events:none}
+.invitation .seal:hover,.invitation .seal:focus-visible{transform:scale(1.09) rotate(-9deg);box-shadow:0 0 28px #f8c64cb3,inset 0 0 0 3px #69251f}
+.invitation .button{min-height:46px;position:relative;overflow:hidden;background:linear-gradient(110deg,#241e16,#4f3921,#241e16);border-color:#be934a;box-shadow:0 3px 10px #5b361540}
+.invitation .button:before{content:'';position:absolute;inset:-70% auto -70% -50%;width:30%;background:linear-gradient(90deg,transparent,#ffeab93d,transparent);transform:rotate(25deg);animation:letter-shine 5s ease-in-out infinite}
+.letter-star{position:absolute;pointer-events:none;color:#986421;text-shadow:0 0 9px #fff0b8;animation:letter-twinkle 3s ease-in-out infinite;font-size:20px}
+.letter-star.one{left:30px;top:30%;animation-delay:.6s}.letter-star.two{right:28px;bottom:26%;animation-delay:1.4s}.letter-star.three{left:35px;bottom:17%;font-size:14px;animation-delay:2s}
+.letter-spell{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.letter-mote{position:absolute;left:50%;top:70%;color:#a47522;font-size:21px;animation:seal-spell 1.1s ease-out forwards;opacity:0}
+.seal-hint{font:italic 14px 'Cormorant Garamond',Georgia,serif;color:#705027;margin:-7px 0 14px;min-height:20px}
+@keyframes letter-twinkle{0%,100%{opacity:.4;scale:.8}50%{opacity:1;scale:1.1}}
+@keyframes letter-shine{0%,65%{left:-50%}100%{left:150%}}
+@keyframes seal-spell{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(90deg) scale(1.2)}}
+@media(max-width:760px){.room-invitation main{padding:24px 7%}.invitation{padding:85px 40px 46px;width:min(100%,480px)}.invitation h1{font-size:clamp(38px,8vw,58px)}.invitation p{font-size:18px}.invitation .eyebrow{font-size:9px;letter-spacing:2px}.invitation .seal{width:62px;height:62px;min-height:62px}.letter-star.one{left:18px}.letter-star.two{right:16px}}
+@media(max-width:380px){.invitation{padding:75px 28px 40px}.invitation h1{font-size:37px}.invitation .button{width:100%;padding:11px 14px;gap:12px}.invitation p{font-size:17px}.invitation .eyebrow{letter-spacing:1.3px}.room-invitation footer{flex-wrap:wrap;height:auto;min-height:75px;padding-bottom:20px}.invitation>div:last-child{font-size:9px!important;letter-spacing:1px!important}}
+@media(prefers-reduced-motion:reduce){.invitation{transform:none!important}.letter-mote{display:none}}
